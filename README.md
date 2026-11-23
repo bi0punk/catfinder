@@ -55,10 +55,8 @@ inyectable, lo que permite testear el parseo sin instalar Ultralytics.
 - **Python 3.11+**, tipado y verificado con `mypy`.
 - **Flask** para el panel y la API.
 - **Ultralytics YOLO** (import perezoso) + **OpenCV headless**.
-- **pytest** (70+ tests), **ruff**, **vulture**, **bandit**, **pip-audit**.
+- **pytest** (70+ tests), **ruff**, **vulture**, **bandit**.
 - **Docker multi-stage** con usuario sin privilegios y healthcheck.
-- **GitHub Actions**: lint, tipos, dead-code, seguridad, matriz 3.11/3.12,
-  auditoría de dependencias y publicación de imagen en GHCR.
 
 ## Inicio rápido
 
@@ -167,8 +165,8 @@ el detector se prueba con un doble inyectado, y el resto usa `tmp_path` y
 ## CI/CD
 
 GitHub solo aloja el código. El CI/CD de los proyectos desplegados vive en el
-GitLab interno; este repositorio no ejecuta pipelines. La validación local es
-la de la sección anterior.
+GitLab interno; este repositorio no tiene workflows de GitHub Actions ni badge
+de CI, y no ejecuta pipelines. La validación es local (sección anterior).
 
 ## Despliegue
 
@@ -220,14 +218,14 @@ catfinder/
 - `.env` y `config/cameras.yaml` contienen credenciales: están en `.gitignore`.
 - Define `WEB_PASSWORD` si el panel sale de `localhost`.
 - No expongas RTSP a internet: usa Tailscale/WireGuard o un reverse proxy HTTPS.
-- Dependencias auditadas con `pip-audit` en CI.
+- Auditoría de dependencias recomendada con `pip-audit` en local.
 - Si un token de Telegram estuvo en un commit antiguo, revócalo en @BotFather.
 
 ## Roadmap
 
 - [x] Detección cat-focused con overlay
 - [x] Panel, evidencias y Telegram
-- [x] Docker multi-stage, healthcheck y CI completo
+- [x] Docker multi-stage y healthcheck
 - [ ] Autodetección de substream
 - [ ] Soporte multi-modelo por cámara
 - [ ] Dashboard histórico de eventos

@@ -102,6 +102,6 @@ Nuevos módulos de test (pytest, sin cargar YOLO ni abrir RTSP):
   seguros: `WEB_HOST=127.0.0.1` y `TELEGRAM_ENABLED=false`.
 - `docker-compose.yml` fija `WEB_HOST=0.0.0.0` en el contenedor (necesario para
   el mapeo de puertos) recordando definir `WEB_PASSWORD`.
-- CI amplía a ramas `dev` y agrega jobs `typecheck` (mypy), `deadcode` (vulture),
+- La validación local incluye `typecheck` (mypy), `deadcode` (vulture),
   `security` (bandit) y cobertura con umbral (`--cov-fail-under=60`).
 - `public_dict()` no expone `web_password` ni el bot token (cubierto por test).
